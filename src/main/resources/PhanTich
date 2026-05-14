@@ -1,0 +1,201 @@
+PHẦN 1 - PHÂN TÍCH LOGIC
+
+1. Tổng quan SOAP và REST
+
+SOAP:
+- Là protocol chuẩn cho Web Service.
+- Chủ yếu dùng XML.
+- Hỗ trợ WS-Security, transaction, reliability.
+- Thường dùng trong hệ thống doanh nghiệp lớn.
+
+REST:
+- Là kiến trúc Web Service.
+- Thường dùng JSON.
+- Nhẹ hơn SOAP.
+- Phù hợp mobile app, web app và microservices.
+
+
+2. PHÂN TÍCH SOAP
+
+ƯU ĐIỂM
+
+- Bảo mật mạnh:
+  SOAP hỗ trợ WS-Security.
+  Có thể mã hóa message, ký điện tử và xác thực rất chặt chẽ.
+
+- Hỗ trợ transaction:
+  Phù hợp các giao dịch ngân hàng cần tính nhất quán dữ liệu cao.
+
+- Độ tin cậy cao:
+  Có chuẩn WS-ReliableMessaging giúp đảm bảo message không bị mất.
+
+- Chuẩn hóa tốt:
+  Có WSDL mô tả service rõ ràng.
+
+
+NHƯỢC ĐIỂM
+
+- XML nặng:
+  Request và response lớn hơn REST.
+
+- Hiệu suất thấp hơn:
+  Tốn tài nguyên và băng thông hơn.
+
+- Phức tạp:
+  Khó phát triển và bảo trì hơn REST.
+
+- Phát triển chậm:
+  Không linh hoạt bằng REST.
+
+
+3. PHÂN TÍCH REST
+
+ƯU ĐIỂM
+
+- Hiệu suất cao:
+  JSON nhẹ hơn XML.
+
+- Dễ phát triển:
+  Code đơn giản hơn SOAP.
+
+- Phù hợp microservices:
+  Stateless nên dễ scale hệ thống.
+
+- Tích hợp tốt:
+  Hầu hết mobile app và frontend đều dùng REST.
+
+- Triển khai nhanh:
+  Dễ phát triển tính năng mới.
+
+
+NHƯỢC ĐIỂM
+
+- Bảo mật không mạnh bằng SOAP:
+  REST thường dùng JWT hoặc OAuth2.
+
+- Không có chuẩn transaction mạnh như SOAP.
+
+- Phụ thuộc HTTP:
+  Chủ yếu hoạt động qua HTTP/HTTPS.
+
+
+4. ĐỀ XUẤT CHO HỆ THỐNG LEGACY CORE BANKING
+
+Nên sử dụng SOAP.
+
+Lý do:
+
+- Hệ thống ngân hàng yêu cầu:
+  + bảo mật cao
+  + transaction an toàn
+  + dữ liệu chính xác tuyệt đối
+
+- SOAP hỗ trợ:
+  + WS-Security
+  + distributed transaction
+  + reliable messaging
+
+- SOAP phù hợp với:
+  + hệ thống doanh nghiệp lớn
+  + hệ thống tài chính
+  + hệ thống cần chuẩn hóa nghiêm ngặt
+
+=> SOAP an toàn và ổn định hơn cho core banking.
+
+
+
+5. ĐỀ XUẤT CHO HỆ THỐNG MICROSERVICES MỚI
+
+Nên sử dụng REST.
+
+Lý do:
+
+- Microservices cần:
+  + tốc độ phát triển nhanh
+  + dễ scale
+  + hiệu suất cao
+
+- REST có:
+  + JSON nhẹ
+  + stateless
+  + dễ tích hợp frontend/mobile
+
+- REST giúp:
+  + giảm thời gian phát triển
+  + giảm chi phí
+  + triển khai linh hoạt
+
+=> REST phù hợp hơn cho mobile app và web app hiện đại.
+
+
+6. SO SÁNH SOAP VÀ REST
+
+Hiệu suất:
+- REST nhanh hơn SOAP.
+
+Bảo mật:
+- SOAP mạnh hơn REST.
+
+Độ phức tạp:
+- SOAP phức tạp hơn REST.
+
+Khả năng phát triển:
+- REST linh hoạt và phát triển nhanh hơn.
+
+Khả năng tích hợp:
+- REST dễ tích hợp frontend/mobile.
+- SOAP mạnh trong hệ thống enterprise.
+
+
+7. KHUYẾN NGHỊ CUỐI CÙNG
+
+- Legacy Core Banking:
+  => SOAP
+
+- Microservices hiện đại:
+  => REST
+
+Đây là giải pháp phù hợp nhất vì:
+
+- SOAP đảm bảo an toàn cho giao dịch tài chính.
+- REST đảm bảo hiệu suất và khả năng mở rộng cho hệ thống mới.
+
+Kết hợp cả SOAP và REST sẽ giúp công ty:
+- giữ được độ ổn định cho hệ thống cũ
+- đồng thời phát triển nhanh các hệ thống mới
+
+
+8. GLOSSARY
+
+SOAP:
+Simple Object Access Protocol.
+
+REST:
+Representational State Transfer.
+
+WSDL:
+Web Services Description Language.
+
+XML:
+Extensible Markup Language.
+
+JSON:
+JavaScript Object Notation.
+
+Stateless:
+Server không lưu trạng thái request trước đó.
+
+WS-Security:
+Chuẩn bảo mật của SOAP.
+
+JWT:
+JSON Web Token.
+
+OAuth2:
+Chuẩn xác thực và phân quyền phổ biến cho REST API.
+
+Microservices:
+Kiến trúc chia hệ thống thành nhiều service nhỏ.
+
+Content Negotiation:
+Cơ chế chọn định dạng dữ liệu trả về như JSON hoặc XML.
